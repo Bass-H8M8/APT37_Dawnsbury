@@ -24,7 +24,7 @@ public class Onlooker
     {
         return new Creature(new ModdedIllustration("APT37Assets/Onlooker.png"),
             "Onlooker",
-            [Trait.Medium, Trait.Neutral, Trait.Humaniod],
+            [Trait.Medium, Trait.Neutral, Trait.Humanoid],
             -1, 9, 5,
             new Defenses(14, 8, 5, 2),
             20,
@@ -35,9 +35,8 @@ public class Onlooker
             .WithCreatureId(OnlookerId)
             .WithProficiency(Trait.Weapon, (Proficiency)4)
             .WithUnarmedStrike(new Item(IllustrationName.Fist, "Fist", [Trait.Agile, Trait.Weapon])
-                .WithWeaponProperties(new WeaponProperties("1d4+1", DamageKind.Bludgeoning))
+                .WithWeaponProperties(new WeaponProperties("1d4+1", DamageKind.Bludgeoning)))
             .AddQEffect(QEffect.DamageWeakness(DamageKind.Piercing, 1))
-
             .AddQEffect(new QEffect()
              {
                    Name = "Slowed",
@@ -47,6 +46,6 @@ public class Onlooker
                    ExpiresAt = ExpirationCondition.Never,
                    Value = 1,
                    Innate = true,
-                 }));
+                 });
     }
 }
