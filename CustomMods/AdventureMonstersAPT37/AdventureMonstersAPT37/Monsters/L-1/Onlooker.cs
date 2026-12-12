@@ -47,6 +47,6 @@ public class Onlooker
                    ExpiresAt = ExpirationCondition.Never,
                    Value = 1,
                    Innate = true,
-             })
+                 }));
     }
 }
